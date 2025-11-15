@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Problems Solution</title>
+</head>
+<body>
+
+    <!-- ========================================= -->
+    <!--                PROBLEM 1                  -->
+    <!-- ========================================= -->
+    <h1>Problem 1: Sum of Distinct Elements</h1>
+
+    <label>Set 1 (comma separated):</label><br>
+    <input id="set1" value="3,1,7,9"><br><br>
+
+    <label>Set 2 (comma separated):</label><br>
+    <input id="set2" value="2,4,1,9,3"><br><br>
+
+    <button onclick="calculateSum()">Calculate Sum of Distinct Elements</button>
+
+    <h3 id="result1"></h3>
+
+    <hr>
+
+
+    <!-- ========================================= -->
+    <!--                PROBLEM 2                  -->
+    <!-- ========================================= -->
+    <h1>Problem 2: Dot Product & Orthogonality Check</h1>
+
+    <label>Vector 1 (comma separated):</label><br>
+    <input id="v1" value="1,2,3"><br><br>
+
+    <label>Vector 2 (comma separated):</label><br>
+    <input id="v2" value="4,5,6"><br><br>
+
+    <button onclick="checkOrthogonality()">Check Orthogonality</button>
+
+    <h3 id="result2"></h3>
+
+
+    <script>
+
+        /* =============================================
+           PROBLEM 1 — SUM OF DISTINCT ELEMENTS
+        ============================================= */
+
+        function sumOfDistinctElements(set1, set2) {
+            let sum = 0;
+            let added = [];  
+
+            // Check elements of set1
+            for (let i = 0; i < set1.length; i++) {
+                if (!added.includes(set1[i]) && !set2.includes(set1[i])) {
+                    sum += set1[i];
+                    added.push(set1[i]);
+                }
+            }
+
+            // Check elements of set2
+            for (let i = 0; i < set2.length; i++) {
+                if (!added.includes(set2[i])) {
+                    sum += set2[i];
+                    added.push(set2[i]);
+                }
+            }
+
+            return sum;
+        }
+
+        function calculateSum() {
+            const set1 = document.getElementById("set1").value.split(",").map(Number);
+            const set2 = document.getElementById("set2").value.split(",").map(Number);
+
+            const result = sumOfDistinctElements(set1, set2);
+            document.getElementById("result1").innerHTML =
+                "Sum of distinct elements = " + result;
+        }
+
+
+        /* =============================================
+           PROBLEM 2 — DOT PRODUCT + ORTHOGONALITY
+        ============================================= */
+
+        function dot_product(v1, v2) {
+            let ps = 0;  
+            for (let i = 0; i < v1.length; i++) {
+                ps += v1[i] * v2[i];
+            }
+            return ps;  // function returns the dot product
+        }
+
+        function checkOrthogonality() {
+            const v1 = document.getElementById("v1").value.split(",").map(Number);
+            const v2 = document.getElementById("v2").value.split(",").map(Number);
+
+            // Check if vectors have the same length
+            if (v1.length !== v2.length) {
+                document.getElementById("result2").innerHTML =
+                    "Error: Vectors must have the same length.";
+                return;
+            }
+
+            const ps = dot_product(v1, v2);
+
+            if (ps === 0) {
+                document.getElementById("result2").innerHTML =
+                    "Dot product = 0 → Vectors are ORTHOGONAL";
+            } else {
+                document.getElementById("result2").innerHTML =
+                    "Dot product = " + ps + " → Not orthogonal";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
