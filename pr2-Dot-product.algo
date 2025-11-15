@@ -1,0 +1,36 @@
+ALGORITHM Check_Orthogonal_Vectors
+VAR
+    n, i, j : INTEGER;
+    v1, v2 : ARRAY_OF REAL;
+    ps : REAL;
+    
+PROCEDURE dot_product(v1 : ARRAY_OF REAL, v2 : ARRAY_OF REAL, VAR ps : REAL)
+VAR
+    j : INTEGER;
+BEGIN
+    ps := 0;
+    FOR j := 0 TO length(v1) - 1 DO
+        ps := ps + v1[j] * v2[j];
+    END_FOR
+END_PROCEDURE
+
+BEGIN
+    // Read number of vector pairs
+    read(n);
+
+    FOR i := 1 TO n DO
+        // Read vectors v1 and v2 of same size
+        read(v1);
+        read(v2);
+
+        // Compute dot product
+        dot_product(v1, v2, ps);
+
+        // Check orthogonality
+        IF ps = 0 THEN
+            write("Vectors ", i, " are orthogonal");
+        ELSE
+            write("Vectors ", i, " are NOT orthogonal");
+        END_IF
+    END_FOR
+END

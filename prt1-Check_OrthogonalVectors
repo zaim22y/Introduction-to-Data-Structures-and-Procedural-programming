@@ -1,0 +1,39 @@
+ALGORITHM Check_Orthogonal_Vectors
+
+// Step 1: Declare variables
+VAR
+    v1, v2 : ARRAY OF REAL[];
+    ps : FLOATE ;
+    n, i, j, dim : INTEGER ;
+
+BEGIN
+    // Step 2: Input number of vector pairs and their dimension
+    WRITE("Enter the number of vector pairs:");
+    READ(n)
+
+    WRITE("Enter the dimension of vectors:");
+    READ(dim)
+
+    // Step 3: For each pair, input vectors and check orthogonality
+    FOR i ← 1 TO n DO
+        WRITE("Enter elements of vector v1 (pair ", i, "):")
+        FOR j := 1 TO dim DO
+            READ(v1[j])
+        END_FOR
+
+        WRITE("Enter elements of vector v2 (pair ", i, "):")
+        FOR j := 1 TO dim DO
+            READ(v2[j])
+        END_FOR
+
+        // Step 4: Call the procedure (passing parameters)
+        CALL dot_product(v1, v2, ps)
+
+        // Step 5: Check orthogonality
+        IF ps = 0 THEN
+            WRITE("Vectors ", i, " are orthogonal.")
+        ELSE
+            WRITE("Vectors ", i, " are NOT orthogonal.")
+        END_IF
+    END_FOR
+END

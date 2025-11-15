@@ -1,0 +1,57 @@
+ALGORITHM Sum_of_Distinct_Elements
+
+// Step 1: Declare variables
+VAR
+    set1, set2 : ARRAY OF INTEGER[];
+    n1, n2, i, j, sum : INTEGER;
+    found : BOOLEAN;
+
+BEGIN
+    // Step 2: Initialize sum
+    sum := 0;
+
+    // Step 3: Input first set
+    WRITE("Enter number of elements in Set 1:");
+    READ(n1)
+    FOR i := 1 TO n1 DO
+        READ(set1[i])
+    END_FOR
+
+    // Step 4: Input second set
+    WRITE("Enter number of elements in Set 2:")
+    READ(n2)
+    FOR i := 1 TO n2 DO
+        READ(set2[i])
+    END_FOR
+
+    // Step 5: Compare elements of set1 with set2
+    FOR i := 1 TO n1 DO
+        found := FALSE
+        FOR j := 1 TO n2 DO
+            IF set1[i] = set2[j] THEN
+                found := TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum := sum + set1[i]
+        END_IF
+    END_FOR
+
+    // Step 6: Compare elements of set2 with set1
+    FOR i := 1 TO n2 DO
+        found := FALSE
+        FOR j := 1 TO n1 DO
+            IF set2[i] = set1[j] THEN
+                found := TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum := sum + set2[i];
+        END_IF
+    END_FOR
+
+    // Step 7: Display the sum
+    WRITE("Sum of distinct elements = ", sum);
+END
